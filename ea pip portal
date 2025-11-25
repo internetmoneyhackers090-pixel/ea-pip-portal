@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EAPip Portal - Professional EA Mobile Hosting</title>
+<style>
+  body { margin:0; background:#000; font-family:Arial, sans-serif; color:#e5e5e5; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding:15px; border-bottom:1px solid #222; background:#000; }
+  .sidebar { width:230px; background:#000; border-right:1px solid #222; padding:20px; height:100vh; position:fixed; top:60px; left:0; }
+  .menu-btn { width:100%; background:none; border:0; text-align:left; padding:10px; color:#e5e5e5; cursor:pointer; }
+  .menu-btn:hover { background:#0a0a0a; }
+  .content { margin-left:250px; padding:25px; }
+  .card { background:#0a0a0a; border:1px solid #222; padding:20px; border-radius:10px; margin-bottom:20px; }
+  .ocean { background:#007d6e; color:white; padding:8px 18px; border-radius:6px; border:0; cursor:pointer; }
+  input, textarea { width:100%; background:#111; border:1px solid #333; color:#fff; padding:10px; border-radius:6px; }
+  label { font-size:14px; color:#aaa; margin-top:10px; display:block; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div style="display:flex; align-items:center; gap:10px;">
+    <div style="width:40px; height:40px; background:#000; border:1px solid #333; display:flex; justify-content:center; align-items:center; border-radius:6px; color:white;">☰</div>
+    <div>
+      <div style="font-weight:bold; color:white;">EA PIP PORTAL</div>
+      <div style="font-size:12px; color:#888;">Professional EA Mobile Hosting</div>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:15px; align-items:center;">
+    <div style="color:#aaa; font-size:14px;">All systems are running smoothly!</div>
+    <div style="background:#005f56; padding:6px 15px; border-radius:6px; font-size:14px;">0 Licence(s)</div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div style="font-size:14px; color:#777;">Menu</div>
+  <br>
+  <button class="menu-btn" onclick="showPage('dashboard')">Dashboard</button>
+  <button class="menu-btn" onclick="showPage('generate-key')">Generate Key</button>
+  <button class="menu-btn" onclick="showPage('key-stats')">Key Stat</button>
+  <button class="menu-btn" onclick="showPage('add-ea')">Add EA</button>
+  <button class="menu-btn" onclick="showPage('login')">Log Out</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="page">
+    <h2 style="color:white; font-size:26px; font-weight:bold;">Admin Dashboard</h2>
+
+    <div class="card">
+      <h3 style="color:white;">System Statistics</h3>
+      <p>Total Licences: <b>0</b></p>
+      <p>Active Subscriptions: <b>0</b></p>
+      <p>Total EAs: <b>0</b></p>
+      <p>Maximum Licences: <b>1000</b> (You can generate.)</p>
+    </div>
+
+    <div class="card">
+      <h3 style="color:white;">Mentor ID</h3>
+      <input placeholder="mentor if such e.g 5678" />
+      <br><br>
+      <button class="ocean">Save</button>
+    </div>
+
+  </div>
+
+  <!-- ADD EA -->
+  <div id="add-ea" class="page" style="display:none;">
+    <h2 style="color:white; font-size:26px; font-weight:bold;">Add EA</h2>
+
+    <div class="card" style="max-width:500px;">
+      <label>EA Name</label>
+      <input />
+
+      <label>Description</label>
+      <textarea></textarea>
+      <br><br>
+      <button class="ocean">Create EA</button>
+    </div>
+  </div>
+
+  <!-- GENERATE KEY -->
+  <div id="generate-key" class="page" style="display:none;">
+    <h2 style="color:white; font-size:26px; font-weight:bold;">Generate Licence Keys</h2>
+
+    <div class="card" style="max-width:500px;">
+      <label>EA Name</label>
+      <input placeholder="EA name (e.g SuperScalper)" />
+
+      <label>Number of Licences</label>
+      <input type="number" min="1" value="1" />
+
+      <br><br>
+      <button class="ocean">Generate</button>
+    </div>
+  </div>
+
+  <!-- KEY STATS -->
+  <div id="key-stats" class="page" style="display:none;">
+    <h2 style="color:white; font-size:26px; font-weight:bold;">Key Stats</h2>
+
+    <div class="card">
+      <p>Total Keys: <b>0</b></p>
+      <p>Active: <b>0</b></p>
+      <p>No licences yet.</p>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="login" class="page" style="display:none;">
+    <h2 style="color:white; font-size:26px; font-weight:bold;">Admin Sign In</h2>
+
+    <div class="card" style="max-width:400px;">
+      <label>Email</label>
+      <input />
+
+      <label>Password</label>
+      <input type="password" />
+
+      <br><br>
+      <button class="ocean">Sign In</button>
+      <br><br>
+      <small style="color:#777">Forgot password?</small><br>
+      <br>
+      <small style="color:#777">Terms of use. Privacy policy.</small>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p => p.style.display='none');
+  document.getElementById(id).style.display='block';
+}
+</script>
+
+</body>
+</html>
